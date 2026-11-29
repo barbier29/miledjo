@@ -1,0 +1,285 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Miledjo · Bus et taxis Lomé, Cotonou, Accra</title><meta name="description" content="Trouve ta place en bus, minibus ou taxi entre Lomé, Cotonou et Accra. Réservation sur WhatsApp, paiement au départ."><link rel="canonical" href="https://miledjo.com/"><meta property="og:type" content="website"><meta property="og:url" content="https://miledjo.com/"><meta property="og:title" content="Miledjo · Bus et taxis Lomé, Cotonou, Accra"><meta property="og:description" content="Trouve ta place en bus, minibus ou taxi entre Lomé, Cotonou et Accra. Réservation sur WhatsApp, paiement au départ."><meta property="og:image" content="https://miledjo.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#16212B"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23F2B705%22/%3E%3Cpath%20d%3D%22M6%2023c5%200%206-14%2012-14%204%200%204%206%208%206%22%20fill%3D%22none%22%20stroke%3D%22%2316212B%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2215%22%20r%3D%222.6%22%20fill%3D%22%2316212B%22/%3E%3C/svg%3E"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,600..900&family=Figtree:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap"><style>/* Miledjo : barre sombre « nuit de gare », jaune « soleil » pour l'action, vert « route » pour la confiance */
+:root{--sun:#F2B705;--road:#1E5B4F;--ink:#16212B;--bg:#F6F4EE;--fg:#16212B;--muted:#5B6570;--line:#E2DDCF;--card:#FFFFFF;--soft:#EDE9DD;--wa:#1FA855;
+--display:"Anybody","Arial Narrow",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#10171D;--fg:#EEF0EC;--muted:#A0AAB3;--line:#26313B;--card:#18222B;--soft:#1F2A33;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--body)}
+#mj .w{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#mj .narrow{max-width:560px}
+#mj h1,#mj h2,#mj h3{font-family:var(--display);margin:0;line-height:1.08;text-wrap:balance}
+#mj p{margin:0}
+#mj [hidden]{display:none!important}
+.top{background:var(--ink);color:#F4F1E6;position:sticky;top:0;z-index:5}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#F4F1E6}
+.logo svg{width:32px;height:32px;flex:none}
+.logo span{font:900 25px/1 var(--display);font-stretch:125%;letter-spacing:-.01em}
+.top nav{display:flex;gap:2px;align-items:center}
+.top nav a{color:#D9DDD6;text-decoration:none;font-weight:500;font-size:14px;padding:8px 10px;border-radius:8px}
+.top nav a:hover,.top nav a:focus-visible{background:rgba(255,255,255,.08);color:#fff}
+.lang{font:600 12px/1 var(--mono);color:var(--ink);background:var(--sun);border:0;border-radius:6px;padding:7px 8px;margin-left:6px;cursor:pointer}
+.hero{background:var(--ink);color:#F4F1E6;padding-block:26px 34px}
+.kicker{font:900 15px/1 var(--display);font-stretch:130%;color:var(--sun);letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px!important}
+.hero h1{font-size:clamp(30px,6vw,50px);font-stretch:116%;font-weight:850;max-width:20ch}
+#mj .hero .sub{margin-top:12px;color:#C9CFC9;max-width:54ch}
+.search{margin-top:22px;background:var(--card);color:var(--fg);border-radius:18px;padding:16px;display:grid;gap:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);max-width:640px}
+.row2{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.row3{display:grid;grid-template-columns:1.3fr .8fr 1fr;gap:10px}
+@media (max-width:480px){.row3{grid-template-columns:1fr 1fr}.row3 label:first-child{grid-column:1/-1}}
+.search label,.form label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--muted);min-width:0}
+select,input{font:500 16px/1.2 var(--body);color:var(--fg);background:var(--soft);border:1.5px solid transparent;border-radius:10px;padding:12px;width:100%;min-width:0}
+select:focus,input:focus{outline:none;border-color:var(--sun)}
+#swap{height:46px;width:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--fg);font-size:18px;cursor:pointer}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px;width:100%}
+.pill{position:relative;display:inline-flex!important;cursor:pointer}
+.pill input{position:absolute;opacity:0;width:1px;height:1px}
+.pill span{font:600 14px/1 var(--body);color:var(--fg);border:1.5px solid var(--line);border-radius:99px;padding:10px 14px}
+.pill input:checked+span{background:var(--ink);border-color:var(--ink);color:#F4F1E6}
+.pill input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-color-scheme:dark){.pill input:checked+span{background:var(--sun);border-color:var(--sun);color:var(--ink)}}
+.check{display:flex!important;gap:10px;align-items:center;font-size:15px!important;font-weight:500!important;color:var(--fg)!important}
+.check input{width:20px;height:20px;accent-color:var(--road)}
+.btn{font:700 16px/1 var(--body);background:var(--sun);color:var(--ink);border:0;border-radius:12px;padding:15px 20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible,#swap:focus-visible,.lang:focus-visible{outline:3px solid var(--road);outline-offset:2px}
+.btn.big{width:100%;padding:16px 20px}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--fg)}
+.wa{width:20px;height:20px;border-radius:50%;background:var(--wa);box-shadow:inset 0 0 0 3px var(--wa),inset 0 0 0 5px #fff}
+.small{font-size:13px;color:var(--muted)}
+.trust{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.trust li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--road);border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.trust b{font-size:15px}.trust span{color:var(--muted);font-size:14px}
+.h2{font-size:clamp(22px,3.5vw,28px);font-stretch:112%;font-weight:800;margin:34px 0 14px!important}
+.routes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.routes button{all:unset;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.routes button:hover,.routes button:focus-visible{border-color:var(--sun)}
+.routes b{font:800 19px/1.1 var(--display);font-stretch:112%}
+.routes span{color:var(--muted);font-size:14px}
+.routes .soon{opacity:.6;cursor:default}
+.how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.how li{background:var(--card);border-radius:14px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.how li>b{width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font:800 16px/1 var(--display)}
+.how h3{font-size:18px;margin-bottom:4px!important}.how p{color:var(--muted);font-size:15px}
+.faq{display:grid;gap:8px;padding-bottom:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+.faq summary{cursor:pointer;font-weight:700;padding:14px 0;list-style-position:outside}
+.faq details p{color:var(--muted);padding-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.form{display:grid;gap:14px;margin-bottom:24px}
+.sub2{color:var(--muted);margin:-4px 0 16px!important}
+.ticks{padding-left:20px;margin:0 0 16px;display:grid;gap:6px}
+.sheet{position:fixed;inset:0;background:rgba(10,15,20,.55);display:grid;place-items:end center;z-index:20;padding:16px}
+.sheet-in{background:var(--card);color:var(--fg);border-radius:18px;padding:18px;width:100%;max-width:520px;display:grid;gap:10px;max-height:85vh;overflow:auto}
+.sheet-in h3{font-size:20px}
+.sheet-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+pre{white-space:pre-wrap;font:500 13px/1.5 var(--mono);background:var(--soft);border-radius:10px;padding:12px;margin:0}
+.foot{padding-block:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:28px}
+@media (max-width:440px){.top nav a{padding:8px 6px;font-size:13px}.logo span{font-size:21px}.logo svg{width:28px;height:28px}}
+@media (prefers-reduced-motion:no-preference){.view:not([hidden]){animation:up .25s ease both}@keyframes up{from{transform:translateY(6px);opacity:.5}}}
+.opts{display:flex;flex-wrap:wrap;gap:12px 22px}
+.opts fieldset{flex:0 1 auto}
+#full-note{margin-top:-6px}
+</style></head><body><div id="mj">
+<header class="top"><div class="w top-in">
+  <a class="logo" href="#" data-go="home" aria-label="Miledjo">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#F2B705"/><path d="M6 23c5 0 6-14 12-14 4 0 4 6 8 6" fill="none" stroke="#16212B" stroke-width="3.4" stroke-linecap="round"/><circle cx="26" cy="15" r="2.6" fill="#16212B"/></svg>
+    <span>miledjo</span>
+  </a>
+  <nav>
+    <a href="#" data-go="home" data-t="navTravel">Voyager</a>
+    <a href="#" data-go="colis" data-t="navParcel">Colis</a>
+    <a href="#" data-go="pro" data-t="navDriver">Chauffeurs</a>
+    <button type="button" id="lang" class="lang" aria-label="Change language">EN</button>
+  </nav>
+</div></header>
+
+<section id="v-home" class="view">
+  <div class="hero"><div class="w">
+    <p class="kicker">Midjo !</p>
+    <h1 data-t="h1">Ta place pour Cotonou, Accra ou Lomé, sans aller à la gare pour rien.</h1>
+    <p class="sub" data-t="sub">Dis-nous où tu vas. On te trouve une place dans un bus, un minibus ou un taxi vérifié, et on te confirme l'heure et le prix sur WhatsApp.</p>
+    <form id="f-book" class="search" autocomplete="off">
+      <div class="row2">
+        <label><span data-t="from">Départ</span><select id="s-from"></select></label>
+        <button type="button" id="swap" aria-label="⇄">⇄</button>
+        <label><span data-t="to">Arrivée</span><select id="s-to"></select></label>
+      </div>
+      <div class="opts">
+        <fieldset><legend data-t="trip">Trajet</legend>
+          <label class="pill"><input type="radio" name="trip" value="ow" checked><span data-t="tripOw">Aller simple</span></label>
+          <label class="pill"><input type="radio" name="trip" value="rt"><span data-t="tripRt">Aller-retour</span></label>
+        </fieldset>
+        <fieldset><legend data-t="kind">Réservation</legend>
+          <label class="pill"><input type="radio" name="kind" value="seat" checked><span data-t="kindSeat">Places</span></label>
+          <label class="pill"><input type="radio" name="kind" value="full"><span data-t="kindFull">Taxi complet</span></label>
+        </fieldset>
+      </div>
+      <p class="small" id="full-note" hidden data-t="fullNote">Le véhicule rien que pour toi et tes proches : il part à l'heure que tu choisis. Prix confirmé sur WhatsApp.</p>
+      <div class="row3">
+        <label><span data-t="date">Date</span><input type="date" id="s-date" required></label>
+        <label><span data-t="pax">Passagers</span><select id="s-pax"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <label><span data-t="when">Moment</span><select id="s-when"><option value="m" data-t="whenM">Matin</option><option value="a" data-t="whenA">Après-midi</option><option value="s" data-t="whenS">Soir</option><option value="x" data-t="whenX">Peu importe</option></select></label>
+      </div>
+      <label id="ret-row" hidden><span data-t="ret">Date du retour</span><input type="date" id="s-ret"></label>
+      <fieldset class="veh"><legend data-t="veh">Véhicule</legend>
+        <label class="pill"><input type="radio" name="veh" value="x" checked><span data-t="vehX">Peu importe</span></label>
+        <label class="pill"><input type="radio" name="veh" value="bus"><span data-t="vehBus">Bus</span></label>
+        <label class="pill"><input type="radio" name="veh" value="mini"><span data-t="vehMini">Minibus</span></label>
+        <label class="pill"><input type="radio" name="veh" value="taxi"><span data-t="vehTaxi">Taxi</span></label>
+      </fieldset>
+      <label><span data-t="name">Ton nom</span><input id="b-name" required data-tp="namePh" placeholder="Ex. Afi Mensah"></label>
+      <label class="check"><input type="checkbox" id="b-proche"><span data-t="proche">Je réserve pour un proche</span></label>
+      <button class="btn big" type="submit"><span class="wa" aria-hidden="true"></span><span data-t="cta">Réserver sur WhatsApp</span></button>
+      <p class="small" data-t="free">Gratuit pour toi. Tu paies le transporteur au départ, en espèces ou en Mobile Money.</p>
+    </form>
+  </div></div>
+
+  <div class="w">
+    <ul class="trust">
+      <li><b data-t="t1">Chauffeurs vérifiés</b><span data-t="t1s">Permis, carte grise et assurance contrôlés</span></li>
+      <li><b data-t="t2">Prix confirmé avant</b><span data-t="t2s">Tu sais ce que tu paies avant de t'engager</span></li>
+      <li><b data-t="t3">Tout sur WhatsApp</b><span data-t="t3s">Pas d'appli, pas de compte à créer</span></li>
+    </ul>
+
+    <h2 class="h2" data-t="routesH">Nos trajets</h2>
+    <div class="routes" id="routes"></div>
+
+    <h2 class="h2" data-t="howH">Comment ça marche</h2>
+    <ol class="how">
+      <li><b>1</b><div><h3 data-t="h1t">Tu demandes</h3><p data-t="h1p">Trajet, date, nombre de places. Ça prend une minute.</p></div></li>
+      <li><b>2</b><div><h3 data-t="h2t">On trouve ta place</h3><p data-t="h2p">On appelle les compagnies et les chauffeurs, puis on te confirme l'heure, le prix et le véhicule.</p></div></li>
+      <li><b>3</b><div><h3 data-t="h3t">Midjo, tu pars</h3><p data-t="h3p">Tu te présentes au départ et tu paies le transporteur. On reste joignable pendant le trajet.</p></div></li>
+    </ol>
+
+    <h2 class="h2" data-t="faqH">Questions fréquentes</h2>
+    <div class="faq">
+      <details><summary data-t="q1">Combien ça coûte ?</summary><p data-t="a1">Le prix du transport, celui de la compagnie ou du chauffeur. On te le confirme avant que tu t'engages. Miledjo ne te prend rien en plus.</p></details>
+      <details><summary data-t="q2">Comment je paie ?</summary><p data-t="a2">Au départ, directement au transporteur : en espèces ou en Mobile Money (T-Money, Flooz, MTN, Moov).</p></details>
+      <details><summary data-t="q3">Comment vous choisissez les chauffeurs ?</summary><p data-t="a3">On ne travaille qu'avec des taxis et des véhicules de transport déclarés. On vérifie le permis, la carte grise et l'assurance de chaque chauffeur avant de l'inscrire.</p></details>
+      <details><summary data-t="q4">Je suis à l'étranger, je peux réserver pour ma famille ?</summary><p data-t="a4">Oui. Coche « Je réserve pour un proche » et indique son nom. On envoie les détails du départ à toi et à ton proche.</p></details>
+      <details><summary data-t="q5">Et si je dois annuler ?</summary><p data-t="a5">Préviens-nous sur WhatsApp le plus tôt possible. Tu ne paies qu'au départ, donc rien n'est perdu.</p></details>
+      <details><summary data-t="q7">Je peux réserver un taxi entier ?</summary><p data-t="a7">Oui. Choisis « Taxi complet » : le véhicule est rien que pour toi, ta famille ou ton groupe, et part à l'heure convenue. On te confirme le prix sur WhatsApp avant que tu t'engages.</p></details>
+      <details><summary data-t="q8">Je peux réserver l'aller et le retour ?</summary><p data-t="a8">Oui. Choisis « Aller-retour » et la date du retour. On te confirme les deux trajets avec la même référence.</p></details>
+      <details><summary data-t="q6">Ça veut dire quoi, Miledjo ?</summary><p data-t="a6">« On est en train de partir », en éwé. Et « Midjo ! », c'est « On part ! ».</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="v-colis" class="view" hidden>
+  <div class="w narrow">
+    <h2 class="h2" data-t="colisH">Envoyer un colis</h2>
+    <p class="sub2" data-t="colisSub">Ton colis voyage avec un transporteur de confiance, de gare à gare. On te donne le prix et l'heure de dépôt sur WhatsApp.</p>
+    <form id="f-colis" class="card form">
+      <label><span data-t="cFrom">De</span><select id="c-from"></select></label>
+      <label><span data-t="cTo">Vers</span><select id="c-to"></select></label>
+      <label><span data-t="cWhat">Ce que tu envoies</span><input id="c-what" required data-tp="cWhatPh" placeholder="Ex. carton de vêtements, 10 kg"></label>
+      <label><span data-t="name">Ton nom</span><input id="c-name" required></label>
+      <button class="btn big" type="submit"><span class="wa" aria-hidden="true"></span><span data-t="cCta">Demander un prix sur WhatsApp</span></button>
+    </form>
+  </div>
+</section>
+
+<section id="v-pro" class="view" hidden>
+  <div class="w narrow">
+    <h2 class="h2" data-t="proH">Chauffeur ou compagnie : remplis ton véhicule plus vite</h2>
+    <p class="sub2" data-t="proSub">On t'envoie des passagers déjà réservés. L'inscription est gratuite. Tu paies une petite commission seulement quand le passager voyage.</p>
+    <ul class="ticks">
+      <li data-t="pro1">Inscription gratuite, sans engagement</li>
+      <li data-t="pro2">Moins d'attente à la gare : tu pars plus vite</li>
+      <li data-t="pro3">Les passagers paient chez toi, au départ</li>
+      <li data-t="pro4">À fournir : permis, carte grise et assurance du véhicule</li>
+    </ul>
+    <form id="f-pro" class="card form">
+      <label><span data-t="pType">Tu es</span><select id="p-type"><option value="ind" data-t="pInd">Chauffeur indépendant (taxi, minibus)</option><option value="co" data-t="pCo">Compagnie de transport</option></select></label>
+      <label><span data-t="pName">Nom du chauffeur ou de la compagnie</span><input id="p-name" required></label>
+      <label><span data-t="pVeh">Véhicule et nombre de places</span><input id="p-veh" required data-tp="pVehPh" placeholder="Ex. taxi 5 places, minibus 15 places"></label>
+      <label><span data-t="pRoute">Trajets</span><input id="p-route" required data-tp="pRoutePh" placeholder="Ex. Lomé ↔ Cotonou"></label>
+      <button class="btn big" type="submit"><span class="wa" aria-hidden="true"></span><span data-t="pCta">M'inscrire sur WhatsApp</span></button>
+    </form>
+  </div>
+</section>
+
+<div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-t">
+  <div class="sheet-in">
+    <h3 id="sh-t" data-t="shT">Ton message est prêt</h3>
+    <p class="small" data-t="shP">Le numéro WhatsApp de Miledjo arrive très bientôt. Copie ce message, on le traitera dès l'ouverture.</p>
+    <pre id="sh-msg"></pre>
+    <div class="sheet-b"><button type="button" class="btn" id="sh-copy" data-t="shCopy">Copier le message</button><button type="button" class="btn ghost" id="sh-close" data-t="shClose">Fermer</button></div>
+  </div>
+</div>
+
+<footer class="foot"><div class="w">
+  <b>miledjo</b> · Midjo ! · Lomé · Cotonou · Accra <span data-t="soon">· Abidjan bientôt</span>
+</div></footer>
+</div>
+<script>(function(){
+// Numéro WhatsApp Business de Miledjo, format international sans + ni espaces (ex. "22890000000"). Vide = pas encore ouvert.
+var WA="";
+var $=function(id){return document.getElementById(id)};
+var CITIES=["Lomé","Cotonou","Accra"];
+var T={
+fr:{trip:"Trajet",tripOw:"Aller simple",tripRt:"Aller-retour",kind:"Réservation",kindSeat:"Places",kindFull:"Taxi complet",fullNote:"Le véhicule rien que pour toi et tes proches : il part à l'heure que tu choisis. Prix confirmé sur WhatsApp.",ret:"Date du retour",retErr:"La date du retour doit être après le départ.",q7:"Je peux réserver un taxi entier ?",a7:"Oui. Choisis « Taxi complet » : le véhicule est rien que pour toi, ta famille ou ton groupe, et part à l'heure convenue. On te confirme le prix sur WhatsApp avant que tu t'engages.",q8:"Je peux réserver l'aller et le retour ?",a8:"Oui. Choisis « Aller-retour » et la date du retour. On te confirme les deux trajets avec la même référence.",navTravel:"Voyager",navParcel:"Colis",navDriver:"Chauffeurs",h1:"Ta place pour Cotonou, Accra ou Lomé, sans aller à la gare pour rien.",sub:"Dis-nous où tu vas. On te trouve une place dans un bus, un minibus ou un taxi vérifié, et on te confirme l'heure et le prix sur WhatsApp.",from:"Départ",to:"Arrivée",date:"Date",pax:"Passagers",when:"Moment",whenM:"Matin",whenA:"Après-midi",whenS:"Soir",whenX:"Peu importe",veh:"Véhicule",vehX:"Peu importe",vehBus:"Bus",vehMini:"Minibus",vehTaxi:"Taxi",name:"Ton nom",namePh:"Ex. Afi Mensah",proche:"Je réserve pour un proche",cta:"Réserver sur WhatsApp",free:"Gratuit pour toi. Tu paies le transporteur au départ, en espèces ou en Mobile Money.",t1:"Chauffeurs vérifiés",t1s:"Permis, carte grise et assurance contrôlés",t2:"Prix confirmé avant",t2s:"Tu sais ce que tu paies avant de t'engager",t3:"Tout sur WhatsApp",t3s:"Pas d'appli, pas de compte à créer",routesH:"Nos trajets",howH:"Comment ça marche",h1t:"Tu demandes",h1p:"Trajet, date, nombre de places. Ça prend une minute.",h2t:"On trouve ta place",h2p:"On appelle les compagnies et les chauffeurs, puis on te confirme l'heure, le prix et le véhicule.",h3t:"Midjo, tu pars",h3p:"Tu te présentes au départ et tu paies le transporteur. On reste joignable pendant le trajet.",faqH:"Questions fréquentes",q1:"Combien ça coûte ?",a1:"Le prix du transport, celui de la compagnie ou du chauffeur. On te le confirme avant que tu t'engages. Miledjo ne te prend rien en plus.",q2:"Comment je paie ?",a2:"Au départ, directement au transporteur : en espèces ou en Mobile Money (T-Money, Flooz, MTN, Moov).",q3:"Comment vous choisissez les chauffeurs ?",a3:"On ne travaille qu'avec des taxis et des véhicules de transport déclarés. On vérifie le permis, la carte grise et l'assurance de chaque chauffeur avant de l'inscrire.",q4:"Je suis à l'étranger, je peux réserver pour ma famille ?",a4:"Oui. Coche « Je réserve pour un proche » et indique son nom. On envoie les détails du départ à toi et à ton proche.",q5:"Et si je dois annuler ?",a5:"Préviens-nous sur WhatsApp le plus tôt possible. Tu ne paies qu'au départ, donc rien n'est perdu.",q6:"Ça veut dire quoi, Miledjo ?",a6:"« On est en train de partir », en éwé. Et « Midjo ! », c'est « On part ! ».",colisH:"Envoyer un colis",colisSub:"Ton colis voyage avec un transporteur de confiance, de gare à gare. On te donne le prix et l'heure de dépôt sur WhatsApp.",cFrom:"De",cTo:"Vers",cWhat:"Ce que tu envoies",cWhatPh:"Ex. carton de vêtements, 10 kg",cCta:"Demander un prix sur WhatsApp",proH:"Chauffeur ou compagnie : remplis ton véhicule plus vite",proSub:"On t'envoie des passagers déjà réservés. L'inscription est gratuite. Tu paies une petite commission seulement quand le passager voyage.",pro1:"Inscription gratuite, sans engagement",pro2:"Moins d'attente à la gare : tu pars plus vite",pro3:"Les passagers paient chez toi, au départ",pro4:"À fournir : permis, carte grise et assurance du véhicule",pType:"Tu es",pInd:"Chauffeur indépendant (taxi, minibus)",pCo:"Compagnie de transport",pName:"Nom du chauffeur ou de la compagnie",pVeh:"Véhicule et nombre de places",pVehPh:"Ex. taxi 5 places, minibus 15 places",pRoute:"Trajets",pRoutePh:"Ex. Lomé ↔ Cotonou",pCta:"M'inscrire sur WhatsApp",shT:"Ton message est prêt",shP:"Le numéro WhatsApp de Miledjo arrive très bientôt. Copie ce message, on le traitera dès l'ouverture.",shCopy:"Copier le message",shCopied:"Copié ✓",shClose:"Fermer",soon:"· Abidjan bientôt",
+ dur:{"Lomé|Cotonou":"environ 3 à 4 h · frontière de Hillacondji","Lomé|Accra":"environ 4 à 5 h · frontière d'Aflao","Cotonou|Accra":"environ 7 à 9 h · deux frontières"},
+ pick:"Choisir ce trajet",abid:"Lomé ↔ Abidjan",abidS:"Bientôt",same:"Choisis deux villes différentes.",
+ m:{rt:"Aller-retour, retour le",full:"Taxi complet (rien que pour nous)",hi:"Bonjour Miledjo, je cherche une place :",on:"le",pax:"passager(s)",when:"Moment",veh:"Véhicule",name:"Nom",proche:" (pour un proche)",ref:"Réf.",colis:"Bonjour Miledjo, je veux envoyer un colis :",what:"Contenu",pro:"Bonjour Miledjo, je veux m'inscrire comme transporteur :",type:"Type",vehicle:"Véhicule",routes:"Trajets"}},
+en:{trip:"Trip",tripOw:"One way",tripRt:"Return",kind:"Booking",kindSeat:"Seats",kindFull:"Whole taxi",fullNote:"The vehicle just for you and your people, leaving at the time you choose. Price confirmed on WhatsApp.",ret:"Return date",retErr:"The return date must be after departure.",q7:"Can I book a whole taxi?",a7:"Yes. Choose \"Whole taxi\": the vehicle is just for you, your family or your group, and leaves at the agreed time. We confirm the price on WhatsApp before you commit.",q8:"Can I book the return trip too?",a8:"Yes. Choose \"Return\" and the return date. We confirm both trips under the same reference.",navTravel:"Travel",navParcel:"Parcels",navDriver:"Drivers",h1:"Your seat to Cotonou, Accra or Lomé, without a wasted trip to the station.",sub:"Tell us where you're going. We find you a seat on a bus, minibus or verified taxi, and confirm the time and price on WhatsApp.",from:"From",to:"To",date:"Date",pax:"Passengers",when:"Time",whenM:"Morning",whenA:"Afternoon",whenS:"Evening",whenX:"Any time",veh:"Vehicle",vehX:"Any",vehBus:"Bus",vehMini:"Minibus",vehTaxi:"Taxi",name:"Your name",namePh:"e.g. Afi Mensah",proche:"I'm booking for someone else",cta:"Book on WhatsApp",free:"Free for you. You pay the driver or company at departure, in cash or Mobile Money.",t1:"Verified drivers",t1s:"Licence, registration and insurance checked",t2:"Price confirmed first",t2s:"You know the price before you commit",t3:"All on WhatsApp",t3s:"No app, no account",routesH:"Our routes",howH:"How it works",h1t:"You ask",h1p:"Route, date, number of seats. Takes a minute.",h2t:"We find your seat",h2p:"We call the companies and drivers, then confirm the time, price and vehicle.",h3t:"Midjo, you're off",h3p:"Show up at departure and pay the driver or company. We stay reachable during the trip.",faqH:"Questions",q1:"How much does it cost?",a1:"The fare set by the company or driver. We confirm it before you commit. Miledjo charges you nothing extra.",q2:"How do I pay?",a2:"At departure, directly to the driver or company: cash or Mobile Money (T-Money, Flooz, MTN, Moov).",q3:"How do you choose drivers?",a3:"We only work with registered taxis and transport vehicles. We check every driver's licence, vehicle registration and insurance before signing them up.",q4:"I live abroad. Can I book for my family?",a4:"Yes. Tick \"I'm booking for someone else\" and give their name. We send the trip details to you and to them.",q5:"What if I need to cancel?",a5:"Tell us on WhatsApp as early as possible. You only pay at departure, so nothing is lost.",q6:"What does Miledjo mean?",a6:"\"We're on our way\" in Ewe. And \"Midjo!\" means \"Let's go!\".",colisH:"Send a parcel",colisSub:"Your parcel travels with a trusted carrier, station to station. We send you the price and drop-off time on WhatsApp.",cFrom:"From",cTo:"To",cWhat:"What you're sending",cWhatPh:"e.g. box of clothes, 10 kg",cCta:"Get a price on WhatsApp",proH:"Driver or company: fill your seats faster",proSub:"We send you passengers who have already booked. Signing up is free. You pay a small commission only when the passenger travels.",pro1:"Free sign-up, no commitment",pro2:"Less waiting at the station: leave sooner",pro3:"Passengers pay you directly, at departure",pro4:"Required: driving licence, vehicle registration and insurance",pType:"You are",pInd:"Independent driver (taxi, minibus)",pCo:"Transport company",pName:"Driver or company name",pVeh:"Vehicle and number of seats",pVehPh:"e.g. 5-seat taxi, 15-seat minibus",pRoute:"Routes",pRoutePh:"e.g. Lomé ↔ Cotonou",pCta:"Sign up on WhatsApp",shT:"Your message is ready",shP:"Miledjo's WhatsApp number is coming very soon. Copy this message and we'll handle it as soon as we open.",shCopy:"Copy message",shCopied:"Copied ✓",shClose:"Close",soon:"· Abidjan soon",
+ dur:{"Lomé|Cotonou":"about 3 to 4 h · Hillacondji border","Lomé|Accra":"about 4 to 5 h · Aflao border","Cotonou|Accra":"about 7 to 9 h · two borders"},
+ pick:"Pick this route",abid:"Lomé ↔ Abidjan",abidS:"Coming soon",same:"Pick two different cities.",
+ m:{rt:"Return trip, coming back on",full:"Whole taxi (just for us)",hi:"Hello Miledjo, I'm looking for a seat:",on:"on",pax:"passenger(s)",when:"Time",veh:"Vehicle",name:"Name",proche:" (for someone else)",ref:"Ref.",colis:"Hello Miledjo, I want to send a parcel:",what:"Contents",pro:"Hello Miledjo, I want to sign up as a carrier:",type:"Type",vehicle:"Vehicle",routes:"Routes"}}
+};
+var lang="fr";try{var sv=localStorage.getItem("mj-lang");if(sv==="en"||sv==="fr")lang=sv;else if((navigator.language||"").slice(0,2)==="en")lang="en"}catch(e){}
+function t(k){return T[lang][k]}
+function apply(){
+ document.documentElement.lang=lang;
+ [].forEach.call(document.querySelectorAll("#mj [data-t]"),function(el){var v=t(el.dataset.t);if(typeof v==="string")el.textContent=v});
+ [].forEach.call(document.querySelectorAll("#mj [data-tp]"),function(el){el.placeholder=t(el.dataset.tp)});
+ $("lang").textContent=lang==="fr"?"EN":"FR";
+ routes();
+}
+function fill(sel,val){sel.innerHTML=CITIES.map(function(c){return "<option"+(c===val?" selected":"")+">"+c+"</option>"}).join("")}
+fill($("s-from"),"Lomé");fill($("s-to"),"Cotonou");fill($("c-from"),"Lomé");fill($("c-to"),"Cotonou");
+var d=new Date();d.setDate(d.getDate()+1);var pad=function(n){return String(n).padStart(2,"0")};
+var iso=function(x){return x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate())};
+$("s-date").value=iso(d);$("s-date").min=iso(new Date());
+function dateTxt(v){var x=new Date(v+"T12:00:00");return x.toLocaleDateString(lang==="fr"?"fr-FR":"en-GB",{weekday:"long",day:"numeric",month:"long"})}
+function routes(){
+ var P=[["Lomé","Cotonou"],["Lomé","Accra"],["Cotonou","Accra"]],D=t("dur");
+ $("routes").innerHTML=P.map(function(p){return '<button type="button" data-a="'+p[0]+'" data-b="'+p[1]+'" aria-label="'+t("pick")+' '+p[0]+' ↔ '+p[1]+'"><b>'+p[0]+' ↔ '+p[1]+'</b><span>'+D[p[0]+"|"+p[1]]+'</span></button>'}).join("")+'<button type="button" class="soon" disabled><b>'+t("abid")+'</b><span>'+t("abidS")+'</span></button>';
+}
+$("routes").addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b)return;$("s-from").value=b.dataset.a;$("s-to").value=b.dataset.b;show("home");$("f-book").scrollIntoView({behavior:"smooth",block:"start"});$("s-date").focus()});
+function show(v){["home","colis","pro"].forEach(function(x){$("v-"+x).hidden=x!==v});if(v!=="home")window.scrollTo(0,0)}
+document.addEventListener("click",function(e){var g=e.target.closest("#mj [data-go]");if(!g)return;e.preventDefault();show(g.dataset.go);window.scrollTo(0,0)});
+$("swap").onclick=function(){var a=$("s-from").value;$("s-from").value=$("s-to").value;$("s-to").value=a};
+$("lang").onclick=function(){lang=lang==="fr"?"en":"fr";try{localStorage.setItem("mj-lang",lang)}catch(e){}apply()};
+function val(n){var r=document.querySelector('#f-book input[name='+n+']:checked');return r?r.value:""}
+function opts(){var rt=val("trip")==="rt";$("ret-row").hidden=!rt;$("s-ret").required=rt;$("s-ret").min=$("s-date").value;
+ if(rt&&!$("s-ret").value){var x=new Date($("s-date").value+"T12:00:00");x.setDate(x.getDate()+3);$("s-ret").value=iso(x)}
+ $("full-note").hidden=val("kind")!=="full"}
+$("f-book").addEventListener("change",function(e){if(e.target.name==="trip"||e.target.name==="kind"||e.target.id==="s-date")opts()});
+function ref(){return "MJ-"+(1000+Math.floor(Math.random()*9000))}
+function selTxt(id){var s=$(id);return s.options[s.selectedIndex].textContent}
+function send(msg){
+ if(WA){window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank","noopener");return}
+ $("sh-msg").textContent=msg;$("sh-copy").textContent=t("shCopy");$("sheet").hidden=false;$("sh-copy").focus();
+}
+$("sh-close").onclick=function(){$("sheet").hidden=true};
+$("sheet").addEventListener("click",function(e){if(e.target===$("sheet"))$("sheet").hidden=true});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("sheet").hidden=true});
+$("sh-copy").onclick=function(){var b=this;try{navigator.clipboard.writeText($("sh-msg").textContent).then(function(){b.textContent=t("shCopied")})}catch(e){}};
+$("f-book").addEventListener("submit",function(e){e.preventDefault();var M=t("m");
+ if($("s-from").value===$("s-to").value){alert(t("same"));return}
+ var veh=document.querySelector('#f-book input[name=veh]:checked'),vehTxt=veh.nextElementSibling.textContent;
+ var rt=val("trip")==="rt",full=val("kind")==="full";
+ if(rt&&(!$("s-ret").value||$("s-ret").value<$("s-date").value)){alert(t("retErr"));$("s-ret").focus();return}
+ send(M.hi+"\n"+$("s-from").value+" → "+$("s-to").value+", "+M.on+" "+dateTxt($("s-date").value)+"\n"+(rt?M.rt+" "+dateTxt($("s-ret").value)+"\n":"")+(full?M.full+"\n":"")+$("s-pax").value+" "+M.pax+"\n"+M.when+" : "+selTxt("s-when")+"\n"+M.veh+" : "+vehTxt+"\n"+M.name+" : "+$("b-name").value.trim()+($("b-proche").checked?M.proche:"")+"\n"+M.ref+" "+ref());
+});
+$("f-colis").addEventListener("submit",function(e){e.preventDefault();var M=t("m");
+ send(M.colis+"\n"+$("c-from").value+" → "+$("c-to").value+"\n"+M.what+" : "+$("c-what").value.trim()+"\n"+M.name+" : "+$("c-name").value.trim()+"\n"+M.ref+" "+ref());
+});
+$("f-pro").addEventListener("submit",function(e){e.preventDefault();var M=t("m");
+ send(M.pro+"\n"+M.type+" : "+selTxt("p-type")+"\n"+M.name+" : "+$("p-name").value.trim()+"\n"+M.vehicle+" : "+$("p-veh").value.trim()+"\n"+M.routes+" : "+$("p-route").value.trim());
+});
+apply();
+})();
+</script></body></html>
