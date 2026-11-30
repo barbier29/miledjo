@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Miledjo · Demandes</title>
+<link rel="icon" href="/favicon.svg?v=2">
+<style>
+:root{--ink:#16212B;--sun:#F2B705;--paper:#F6F4EE;--line:#DCD8CC;--mute:#5E6670;--ok:#1E7B4F;--bad:#A33}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif}
+header{background:var(--ink);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2}
+header b{font-size:20px}header b span{color:var(--sun)}
+main{max-width:760px;margin:0 auto;padding:16px}
+input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+button{border:0;border-radius:10px;padding:10px 14px;background:var(--sun);color:var(--ink);font-weight:700;cursor:pointer}
+button.ghost{background:transparent;border:1px solid #fff;color:#fff}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.bar button{background:#fff;border:1px solid var(--line);font-weight:600}.bar button.on{background:var(--ink);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.ref{font:700 15px monospace}
+.tag{font-size:13px;padding:2px 8px;border-radius:99px;background:#EEE}.t-nouvelle{background:var(--sun)}.t-confirmee{background:#CDEBDA}.t-annulee{background:#F3D3D3}.t-en_cours{background:#DCE7F5}
+.info{margin:8px 0;color:var(--mute);font-size:15px}.info b{color:var(--ink)}
+details summary{cursor:pointer;font-weight:700;margin-top:6px}
+.grid{display:grid;gap:8px;margin-top:10px}label span{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
+.msg{font-size:14px;margin-left:8px}#login{max-width:420px;margin:40px auto}
+</style></head><body>
+<header><b>miledjo <span>· demandes</span></b><div><button class="ghost" id="reload" hidden>Actualiser</button> <button class="ghost" id="logout" hidden>Sortir</button></div></header>
+<main>
+  <form id="login" class="card" hidden>
+    <p><b>Accès réservé à l'équipe Miledjo.</b></p>
+    <label><span>Clé d'accès</span><input id="key" type="password" autocomplete="current-password" required></label>
+    <p><button type="submit">Entrer</button> <span id="lerr" class="msg"></span></p>
+  </form>
+  <div id="app" hidden>
+    <div class="bar" id="filters"></div>
+    <div id="list"></div>
+  </div>
+</main>
+<script>
+(function(){
+var API="https://miledjo.higgsfield.app/api/admin";
+var ST={nouvelle:"Nouvelle",en_cours:"En cours",confirmee:"Confirmée",terminee:"Terminée",annulee:"Annulée"};
+var TY={trajet:"Trajet",colis:"Colis",chauffeur:"Chauffeur"};
+var key="",items=[],filter="nouvelle";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function call(method,body){return fetch(API,{method:method,headers:{"X-Admin-Key":key,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined}).then(function(r){if(r.status===403)throw "key";if(!r.ok)throw "net";return r.json()})}
+function load(){ $("list").innerHTML="<p>Chargement…</p>";
+  call("GET").then(function(j){items=j.items||[];$("login").hidden=true;$("app").hidden=false;$("reload").hidden=false;$("logout").hidden=false;render()})
+  .catch(function(e){if(e==="key"){try{localStorage.removeItem("mj-admin")}catch(x){}key="";$("app").hidden=true;$("login").hidden=false;$("lerr").textContent="Clé refusée."}else{$("list").innerHTML="<p>Pas de connexion. Réessaie.</p>"}});
+}
+function render(){
+  var counts={tout:items.length};items.forEach(function(i){counts[i.statut]=(counts[i.statut]||0)+1});
+  $("filters").innerHTML=["nouvelle","en_cours","confirmee","terminee","annulee","tout"].map(function(f){return '<button type="button" data-f="'+f+'" class="'+(f===filter?"on":"")+'">'+(ST[f]||"Tout")+" ("+(counts[f]||0)+")</button>"}).join("");
+  var L=items.filter(function(i){return filter==="tout"||i.statut===filter});
+  $("list").innerHTML=L.length?L.map(card).join(""):"<p>Aucune demande ici.</p>";
+}
+function line(k,v){return v?"<div><b>"+k+" :</b> "+esc(v)+"</div>":""}
+function card(i){
+  var trip=i.depart?esc(i.depart)+(i.arrivee?" → "+esc(i.arrivee):""):"";
+  return '<div class="card" data-ref="'+esc(i.ref)+'"><div class="top"><span class="ref">'+esc(i.ref)+" · "+(TY[i.type]||esc(i.type))+'</span><span class="tag t-'+esc(i.statut)+'">'+(ST[i.statut]||esc(i.statut))+"</span></div>"+
+  '<div class="info">'+line("Client",i.nom+(i.pour_proche?" (pour un proche)":""))+
+  '<div><b>Tél :</b> <a href="tel:'+esc(i.tel)+'">'+esc(i.tel)+"</a></div>"+
+  (trip?"<div><b>Trajet :</b> "+trip+"</div>":"")+line("Départ le",i.date_depart)+line("Retour le",i.date_retour)+
+  (i.taxi_complet?"<div><b>Taxi complet</b></div>":"")+line("Passagers",i.passagers)+line("Moment",{m:"Matin",a:"Après-midi",s:"Soir",x:"Peu importe"}[i.moment]||i.moment)+
+  line("Véhicule",i.vehicule)+line("Prise en charge",i.prise_en_charge==="domicile"?"À domicile : "+(i.adresse||""):(i.prise_en_charge?"Point de rendez-vous":""))+
+  line("Détails",i.details)+line("Reçue le",i.created_at+" (UTC)")+"</div>"+
+  '<details><summary>Répondre au client</summary><form class="grid">'+
+  '<label><span>Statut</span><select name="statut">'+Object.keys(ST).map(function(s){return'<option value="'+s+'"'+(s===i.statut?" selected":"")+">"+ST[s]+"</option>"}).join("")+"</select></label>"+
+  f("confirm_heure","Heure de départ",i.confirm_heure,"Ex. mardi 2 déc. à 7 h 30")+f("confirm_lieu","Lieu de départ",i.confirm_lieu,"Ex. carrefour …, devant …")+
+  f("confirm_prix","Prix",i.confirm_prix,"Ex. 4 000 FCFA par personne")+f("confirm_chauffeur","Chauffeur et véhicule",i.confirm_chauffeur,"Ex. Kossi, Toyota grise")+
+  '<label><span>Message au client (visible par lui)</span><textarea name="message_client" rows="2">'+esc(i.message_client)+"</textarea></label>"+
+  '<label><span>Note interne (le client ne la voit pas)</span><textarea name="note_admin" rows="2">'+esc(i.note_admin)+"</textarea></label>"+
+  '<div><button type="submit">Enregistrer</button><span class="msg"></span></div></form></details></div>';
+}
+function f(n,l,v,ph){return'<label><span>'+l+'</span><input name="'+n+'" value="'+esc(v)+'" placeholder="'+esc(ph)+'"></label>'}
+$("filters").addEventListener("click",function(e){var b=e.target.closest("button[data-f]");if(!b)return;filter=b.dataset.f;render()});
+$("list").addEventListener("submit",function(e){e.preventDefault();var fm=e.target,c=fm.closest(".card"),m=fm.querySelector(".msg"),d={ref:c.dataset.ref};
+  [].forEach.call(fm.elements,function(el){if(el.name)d[el.name]=el.value});m.textContent="Enregistrement…";
+  call("POST",d).then(function(){m.textContent="Enregistré ✓";items.forEach(function(i){if(i.ref===d.ref)Object.assign(i,d)});setTimeout(render,700)}).catch(function(){m.textContent="Échec, réessaie."})});
+$("login").addEventListener("submit",function(e){e.preventDefault();key=$("key").value.trim();try{localStorage.setItem("mj-admin",key)}catch(x){}$("lerr").textContent="";load()});
+$("reload").onclick=load;
+$("logout").onclick=function(){try{localStorage.removeItem("mj-admin")}catch(x){}location.reload()};
+try{key=localStorage.getItem("mj-admin")||""}catch(x){}
+if(key)load();else $("login").hidden=false;
+})();
+</script>
+</body></html>
