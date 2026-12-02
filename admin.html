@@ -18,7 +18,7 @@ button.ghost{background:transparent;border:1px solid #fff;color:#fff}
 .info{margin:8px 0;color:var(--mute);font-size:15px}.info b{color:var(--ink)}
 details summary{cursor:pointer;font-weight:700;margin-top:6px}
 .grid{display:grid;gap:8px;margin-top:10px}label span{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
-.msg{font-size:14px;margin-left:8px}#login{max-width:420px;margin:40px auto}
+.msg{font-size:14px;margin-left:8px}.modes{display:flex;gap:8px;margin-bottom:10px}.modes button{background:#fff;border:1px solid var(--line)}.modes button.on{background:var(--sun);border-color:var(--sun)}.phs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.phs figure{margin:0;width:31%;min-width:140px}.phs img{width:100%;height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#EEE;cursor:zoom-in}.phs figcaption{font-size:12px;color:var(--mute)}.t-en_attente{background:var(--sun)}.t-verifie{background:#CDEBDA}.t-refuse,.t-suspendu{background:#F3D3D3}#login{max-width:420px;margin:40px auto}
 </style></head><body>
 <header><b>miledjo <span>· demandes</span></b><div><button class="ghost" id="reload" hidden>Actualiser</button> <button class="ghost" id="logout" hidden>Sortir</button></div></header>
 <main>
@@ -28,24 +28,27 @@ details summary{cursor:pointer;font-weight:700;margin-top:6px}
     <p><button type="submit">Entrer</button> <span id="lerr" class="msg"></span></p>
   </form>
   <div id="app" hidden>
+    <div class="modes" id="modes"><button type="button" data-m="resa" class="on">Demandes clients</button><button type="button" data-m="ch">Chauffeurs</button></div>
     <div class="bar" id="filters"></div>
     <div id="list"></div>
   </div>
 </main>
 <script>
 (function(){
-var API="https://miledjo.higgsfield.app/api/admin";
+var API="https://miledjo.higgsfield.app/api/admin";var API_CH="https://miledjo.higgsfield.app/api/chauffeur";var mode="resa",chs=[],chFilter="en_attente";var SC={en_attente:"À vérifier",verifie:"Vérifié",refuse:"Refusé",suspendu:"Suspendu"};var PK={chauffeur:"Chauffeur",vehicule:"Véhicule",permis:"Permis"};
 var ST={nouvelle:"Nouvelle",en_cours:"En cours",confirmee:"Confirmée",terminee:"Terminée",annulee:"Annulée"};
 var TY={trajet:"Trajet",colis:"Colis",chauffeur:"Chauffeur"};
 var key="",items=[],filter="nouvelle";
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function call(method,body){return fetch(API,{method:method,headers:{"X-Admin-Key":key,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined}).then(function(r){if(r.status===403)throw "key";if(!r.ok)throw "net";return r.json()})}
+function call(method,body,url){return fetch(url||API,{method:method,headers:{"X-Admin-Key":key,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined}).then(function(r){if(r.status===403)throw "key";if(!r.ok)throw "net";return r.json()})}
 function load(){ $("list").innerHTML="<p>Chargement…</p>";
-  call("GET").then(function(j){items=j.items||[];$("login").hidden=true;$("app").hidden=false;$("reload").hidden=false;$("logout").hidden=false;render()})
+  Promise.all([call("GET"),call("GET",null,API_CH).catch(function(){return{items:[]}})]).then(function(a){var j=a[0];chs=a[1].items||[];items=j.items||[];$("login").hidden=true;$("app").hidden=false;$("reload").hidden=false;$("logout").hidden=false;render()})
   .catch(function(e){if(e==="key"){try{localStorage.removeItem("mj-admin")}catch(x){}key="";$("app").hidden=true;$("login").hidden=false;$("lerr").textContent="Clé refusée."}else{$("list").innerHTML="<p>Pas de connexion. Réessaie.</p>"}});
 }
 function render(){
+  [].forEach.call($("modes").children,function(b){b.className=b.dataset.m===mode?"on":""});
+  if(mode==="ch")return renderCh();
   var counts={tout:items.length};items.forEach(function(i){counts[i.statut]=(counts[i.statut]||0)+1});
   $("filters").innerHTML=["nouvelle","en_cours","confirmee","terminee","annulee","tout"].map(function(f){return '<button type="button" data-f="'+f+'" class="'+(f===filter?"on":"")+'">'+(ST[f]||"Tout")+" ("+(counts[f]||0)+")</button>"}).join("");
   var L=items.filter(function(i){return filter==="tout"||i.statut===filter});
@@ -70,10 +73,31 @@ function card(i){
   '<div><button type="submit">Enregistrer</button><span class="msg"></span></div></form></details></div>';
 }
 function f(n,l,v,ph){return'<label><span>'+l+'</span><input name="'+n+'" value="'+esc(v)+'" placeholder="'+esc(ph)+'"></label>'}
-$("filters").addEventListener("click",function(e){var b=e.target.closest("button[data-f]");if(!b)return;filter=b.dataset.f;render()});
+function renderCh(){
+  var counts={tout:chs.length};chs.forEach(function(c){counts[c.statut]=(counts[c.statut]||0)+1});
+  $("filters").innerHTML=["en_attente","verifie","refuse","suspendu","tout"].map(function(f){return '<button type="button" data-f="'+f+'" class="'+(f===chFilter?"on":"")+'">'+(SC[f]||"Tout")+" ("+(counts[f]||0)+")</button>"}).join("");
+  var L=chs.filter(function(c){return chFilter==="tout"||c.statut===chFilter});
+  $("list").innerHTML=L.length?L.map(chCard).join(""):"<p>Aucun chauffeur ici.</p>";
+  [].forEach.call(document.querySelectorAll("img[data-ph]"),function(im){
+    fetch(API_CH+"?photo="+im.dataset.ph,{headers:{"X-Admin-Key":key}}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){var u=URL.createObjectURL(b);im.src=u;im.onclick=function(){window.open(u,"_blank")}}).catch(function(){im.alt="Photo indisponible"})});
+}
+function chCard(c){
+  return '<div class="card" data-ref="'+esc(c.ref)+'" data-ch="1"><div class="top"><span class="ref">'+esc(c.ref)+" · "+esc(c.nom)+'</span><span class="tag t-'+esc(c.statut)+'">'+(SC[c.statut]||esc(c.statut))+"</span></div>"+
+  '<div class="info"><div><b>Tél :</b> <a href="tel:'+esc(c.tel)+'">'+esc(c.tel)+"</a></div>"+line("Profil",c.type_pro)+
+  line("Véhicule",[c.vehicule_type,c.marque,c.modele,c.couleur,c.annee].filter(Boolean).join(" "))+line("Plaque",c.plaque)+line("Places",c.places)+line("Trajets",c.trajets)+line("N° de permis",c.permis_numero)+line("Inscrit le",c.created_at+" (UTC)")+"</div>"+
+  '<div class="phs">'+(c.photos||[]).map(function(p){return '<figure><img data-ph="'+p.id+'" alt="'+(PK[p.kind]||esc(p.kind))+'"><figcaption>'+(PK[p.kind]||esc(p.kind))+"</figcaption></figure>"}).join("")+"</div>"+
+  '<details><summary>Vérifier et répondre</summary><form class="grid">'+
+  '<label><span>Statut</span><select name="statut">'+Object.keys(SC).map(function(s){return'<option value="'+s+'"'+(s===c.statut?" selected":"")+">"+SC[s]+"</option>"}).join("")+"</select></label>"+
+  '<label><span>Message au chauffeur (visible par lui dans « Suivi »)</span><textarea name="message_chauffeur" rows="2">'+esc(c.message_chauffeur)+"</textarea></label>"+
+  '<label><span>Note interne (papiers vus, carte grise, assurance…)</span><textarea name="note_admin" rows="2">'+esc(c.note_admin)+"</textarea></label>"+
+  '<div><button type="submit">Enregistrer</button><span class="msg"></span></div></form></details></div>';
+}
+$("modes").addEventListener("click",function(e){var b=e.target.closest("button[data-m]");if(!b)return;mode=b.dataset.m;render()});
+$("filters").addEventListener("click",function(e){var b=e.target.closest("button[data-f]");if(!b)return;if(mode==="ch")chFilter=b.dataset.f;else filter=b.dataset.f;render()});
 $("list").addEventListener("submit",function(e){e.preventDefault();var fm=e.target,c=fm.closest(".card"),m=fm.querySelector(".msg"),d={ref:c.dataset.ref};
   [].forEach.call(fm.elements,function(el){if(el.name)d[el.name]=el.value});m.textContent="Enregistrement…";
-  call("POST",d).then(function(){m.textContent="Enregistré ✓";items.forEach(function(i){if(i.ref===d.ref)Object.assign(i,d)});setTimeout(render,700)}).catch(function(){m.textContent="Échec, réessaie."})});
+  var isCh=!!c.dataset.ch;
+  call("POST",d,isCh?API_CH:API).then(function(){m.textContent="Enregistré ✓";(isCh?chs:items).forEach(function(i){if(i.ref===d.ref)Object.assign(i,d)});setTimeout(render,700)}).catch(function(){m.textContent="Échec, réessaie."})});
 $("login").addEventListener("submit",function(e){e.preventDefault();key=$("key").value.trim();try{localStorage.setItem("mj-admin",key)}catch(x){}$("lerr").textContent="";load()});
 $("reload").onclick=load;
 $("logout").onclick=function(){try{localStorage.removeItem("mj-admin")}catch(x){}location.reload()};
