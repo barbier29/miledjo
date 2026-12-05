@@ -84,7 +84,7 @@ function renderCh(){
 function chCard(c){
   return '<div class="card" data-ref="'+esc(c.ref)+'" data-ch="1"><div class="top"><span class="ref">'+esc(c.ref)+" · "+esc(c.nom)+'</span><span class="tag t-'+esc(c.statut)+'">'+(SC[c.statut]||esc(c.statut))+"</span></div>"+
   '<div class="info"><div><b>Tél :</b> <a href="tel:'+esc(c.tel)+'">'+esc(c.tel)+"</a></div>"+line("Profil",c.type_pro)+
-  line("Véhicule",[c.vehicule_type,c.marque,c.modele,c.couleur,c.annee].filter(Boolean).join(" "))+line("Plaque",c.plaque)+line("Places",c.places)+line("Trajets",c.trajets)+line("N° de permis",c.permis_numero)+line("Inscrit le",c.created_at+" (UTC)")+"</div>"+
+  line("Véhicule",[c.vehicule_type,c.marque,c.modele,c.couleur,c.annee].filter(Boolean).join(" "))+line("Plaque",c.plaque)+line("Places",c.places)+line("Trajets",c.trajets)+line("Prix par place",c.prix_place)+line("N° de permis",c.permis_numero)+line("Inscrit le",c.created_at+" (UTC)")+"</div>"+
   '<div class="phs">'+(c.photos||[]).map(function(p){return '<figure><img data-ph="'+p.id+'" alt="'+(PK[p.kind]||esc(p.kind))+'"><figcaption>'+(PK[p.kind]||esc(p.kind))+"</figcaption></figure>"}).join("")+"</div>"+
   '<details><summary>Vérifier et répondre</summary><form class="grid">'+
   '<label><span>Statut</span><select name="statut">'+Object.keys(SC).map(function(s){return'<option value="'+s+'"'+(s===c.statut?" selected":"")+">"+SC[s]+"</option>"}).join("")+"</select></label>"+
