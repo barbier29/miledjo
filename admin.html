@@ -54,6 +54,7 @@ function render(){
   var L=items.filter(function(i){return filter==="tout"||i.statut===filter});
   $("list").innerHTML=L.length?L.map(card).join(""):"<p>Aucune demande ici.</p>";
 }
+var FR={a_payer:"À payer",paye:"Payés ✓",rembourse:"Remboursés"};
 function line(k,v){return v?"<div><b>"+k+" :</b> "+esc(v)+"</div>":""}
 function card(i){
   var trip=i.depart?esc(i.depart)+(i.arrivee?" → "+esc(i.arrivee):""):"";
@@ -61,14 +62,14 @@ function card(i){
   '<div class="info">'+line("Client",i.nom+(i.pour_proche?" (pour un proche)":""))+
   '<div><b>Tél :</b> <a href="tel:'+esc(i.tel)+'">'+esc(i.tel)+"</a></div>"+
   (trip?"<div><b>Trajet :</b> "+trip+"</div>":"")+line("Départ le",i.date_depart)+line("Retour le",i.date_retour)+
-  (i.taxi_complet?"<div><b>Taxi complet</b></div>":"")+line("Passagers",i.passagers)+line("Moment",{m:"Matin",a:"Après-midi",s:"Soir",x:"Peu importe"}[i.moment]||i.moment)+
+  (i.taxi_complet?"<div><b>Voiture entière</b> · frais 2 000 FCFA : <b>"+(FR[i.frais]||"à payer")+"</b></div>":"")+line("Passagers",i.passagers)+line("Moment",{m:"Matin",a:"Après-midi",s:"Soir",x:"Peu importe"}[i.moment]||i.moment)+
   line("Véhicule",i.vehicule)+line("Prise en charge",i.prise_en_charge==="domicile"?"À domicile : "+(i.adresse||""):(i.prise_en_charge?"Point de rendez-vous":""))+
   line("Détails",i.details)+line("Reçue le",i.created_at+" (UTC)")+"</div>"+
   '<details><summary>Répondre au client</summary><form class="grid">'+
   '<label><span>Statut</span><select name="statut">'+Object.keys(ST).map(function(s){return'<option value="'+s+'"'+(s===i.statut?" selected":"")+">"+ST[s]+"</option>"}).join("")+"</select></label>"+
   f("confirm_heure","Heure de départ",i.confirm_heure,"Ex. mardi 2 déc. à 7 h 30")+f("confirm_lieu","Lieu de départ",i.confirm_lieu,"Ex. carrefour …, devant …")+
   f("confirm_prix","Prix",i.confirm_prix,"Ex. 4 000 FCFA par personne")+f("confirm_chauffeur","Chauffeur et véhicule",i.confirm_chauffeur,"Ex. Kossi, Toyota grise")+
-  '<label><span>Message au client (visible par lui)</span><textarea name="message_client" rows="2">'+esc(i.message_client)+"</textarea></label>"+
+  (i.taxi_complet?'<label><span>Frais de réservation (2 000 FCFA)</span><select name="frais">'+Object.keys(FR).map(function(k){return'<option value="'+k+'"'+(k===(i.frais||"a_payer")?" selected":"")+">"+FR[k]+"</option>"}).join("")+"</select></label>":"")+'<label><span>Message au client (visible par lui)</span><textarea name="message_client" rows="2">'+esc(i.message_client)+"</textarea></label>"+
   '<label><span>Note interne (le client ne la voit pas)</span><textarea name="note_admin" rows="2">'+esc(i.note_admin)+"</textarea></label>"+
   '<div><button type="submit">Enregistrer</button><span class="msg"></span></div></form></details></div>';
 }
